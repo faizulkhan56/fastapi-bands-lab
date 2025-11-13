@@ -1,0 +1,36 @@
+// VSCode REST Client — quick smoke tests
+
+### Root
+GET http://localhost:8000/
+
+### All bands
+GET http://localhost:8000/bands
+
+### Filter by genre
+GET http://localhost:8000/bands_by_genre?genre=rock
+
+### Nested models
+GET http://localhost:8000/bands_with_albums
+
+### Add band
+POST http://localhost:8000/bands
+Content-Type: application/json
+
+{
+  "id": 5,
+  "name": "Radiohead",
+  "genre": "Alternative"
+}
+
+### Update band (replace)
+PUT http://localhost:8000/bands/5
+Content-Type: application/json
+
+{
+  "id": 5,
+  "name": "Radiohead",
+  "genre": "Alt-Rock"
+}
+
+### Delete band
+DELETE http://localhost:8000/bands/5
